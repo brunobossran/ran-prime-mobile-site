@@ -71,7 +71,7 @@
       <a class="live" href="#test"><i aria-hidden="true"></i>Now testing on phones</a>
       <h1 id="hero-title"><span class="sr-only">RAN EP7 Mobile</span><svg class="lockup" viewBox="0 0 1038 299" aria-hidden="true"><use href="#logoB2"/></svg></h1>
       <p class="hero-line">Classic EP7. Built for your phone.</p>
-      <a class="btn btn-primary btn-wide" href="#signup">Join the test list</a>
+      <a class="btn btn-primary btn-wide" href="#signup">Join the test</a>
       <p class="stores">Coming soon to <span><svg aria-hidden="true"><use href="#i-apple"/></svg>App Store</span> and <span><svg aria-hidden="true"><use href="#i-play"/></svg>Google Play</span></p>
     </div>
   </section>
@@ -153,7 +153,7 @@
     <div class="wrap test-grid">
       <div class="test-intro">
         <h2 id="test-title">Get early access</h2>
-        <p class="lead">Join the test list and we'll email you when testing opens on your phone.</p>
+        <p class="lead">Sign up now and you're in when testing opens on your phone. On Android it takes one tap.</p>
         <ol class="steps" aria-label="Mobile test progress">
           <li class="now"><b>Building and testing on phones <em>Now</em></b><span>Touch controls, performance and device checks.</span></li>
           <li><b>Official announcement</b><span>Coming soon on our Facebook page.</span></li>
@@ -163,7 +163,7 @@
         <a class="follow" href="https://www.facebook.com/ranonline.developments" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg><span><b>Follow Prime Dev on Facebook</b>Hear the announcement first.</span></a>
       </div>
       <form class="signup" id="signup" novalidate>
-        <h3>Test list</h3>
+        <h3>Join the test</h3>
         <fieldset class="platform">
           <legend>Your phone</legend>
           <div class="seg">
@@ -173,28 +173,20 @@
             <label for="p-ios"><svg aria-hidden="true"><use href="#i-apple"/></svg>iPhone / iPad</label>
           </div>
         </fieldset>
-        <label for="f-name">Facebook name
-          <input id="f-name" name="name" autocomplete="nickname" required maxlength="60">
-        </label>
         <div class="group" data-platform="android">
-          <label for="f-a-email">Google account email
-            <input id="f-a-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" inputmode="email" autocomplete="email" required maxlength="120" placeholder="name@gmail.com">
-            <small>The Gmail signed in to the Play Store on your phone. Google Play only lets us invite testers by this email.</small>
-          </label>
-          <div class="row2">
-            <label for="f-a-model">Phone model
-              <input id="f-a-model" name="model" data-models="android" required maxlength="60" placeholder="Type your phone, e.g. Redmi Note 13">
-              <small>Start typing, then tap your phone in the list.</small>
-            </label>
-            <label for="f-a-ver">Android version
-              <select id="f-a-ver" name="os_version" required>
-                <option value="">Choose one</option>
-                <option>16 or newer</option><option>15</option><option>14</option><option>13</option><option>12</option><option>11 or older</option><option>Not sure</option>
-              </select>
-            </label>
-          </div>
+          <ol class="join-steps">
+            <li><b>Join our Google group</b>
+              <span>Pick the Google account signed in to the Play Store on your phone, then tap <strong>Join group</strong>. That's all: you're on the Google Play test list.</span>
+              <a class="btn btn-primary btn-block" href="https://accounts.google.com/AccountChooser?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fran-ep7-mobile-android-testers%2Fabout" target="_blank" rel="noopener">Join the Google group</a></li>
+            <li><b>Install when testing opens</b>
+              <span>We'll email the group and post the Google Play link here and on Facebook. Tap <strong>Become a tester</strong>, then install the game from the Play Store.</span></li>
+          </ol>
+          <p class="fine">Joined with the wrong Google account? Leave the group, switch accounts and join again. You can leave the group any time.</p>
         </div>
         <div class="group" data-platform="ios" hidden>
+          <label for="f-name">Facebook name
+            <input id="f-name" name="name" autocomplete="nickname" required maxlength="60" disabled>
+          </label>
           <label for="f-i-email">Apple ID email
             <input id="f-i-email" name="email" type="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" inputmode="email" autocomplete="email" required maxlength="120" placeholder="name@icloud.com" disabled>
             <small>The email you use for the App Store. Your TestFlight invite goes here.</small>
@@ -211,12 +203,12 @@
               </select>
             </label>
           </div>
+          <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" disabled></label>
+          <label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required disabled>
+            <span>Email me about the mobile test. I've read the <a href="privacy.html">privacy policy</a>.</span></label>
+          <button class="btn btn-primary btn-block" type="submit">Join the test list</button>
+          <p class="fine">Joining the list doesn't create a game account or guarantee a spot. We'll choose testers across many kinds of phones.</p>
         </div>
-        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required>
-          <span>Email me about the mobile test. I've read the <a href="privacy.html">privacy policy</a>.</span></label>
-        <button class="btn btn-primary btn-block" type="submit">Join the test list</button>
-        <p class="fine">Joining the list doesn't create a game account or guarantee a spot. We'll choose testers across many kinds of phones.</p>
         <p class="form-msg" id="form-msg" role="status" hidden></p>
       </form>
     </div>
@@ -227,9 +219,9 @@
       <h2 id="faq-title">Questions</h2>
       <div class="faq">
         <details><summary>Is this the same as the PC server?</summary><p>No. This is a new, separate server, and everyone starts at level 1. Looking for the PC version? Visit <a href="https://pc.ranonlineofficial.com/" target="_blank" rel="noopener">pc.ranonlineofficial.com</a>.</p></details>
-        <details><summary>When can I play?</summary><p>We're building and testing now. The official announcement and test dates will come first on our Facebook page. Join the test list and we'll email you when testing opens.</p></details>
-        <details><summary>How will I get the test?</summary><p><b>Android:</b> we'll add your Google account to our Google Play test and email you a link. You install the game from the Play Store like any other app.</p><p><b>iPhone and iPad:</b> we'll send an invite to your Apple ID email. Install Apple's free TestFlight app, then open the invite to install the game.</p></details>
-        <details><summary>Which phones will be supported?</summary><p>We're testing on a wide range of Android phones and iPhones, including older models. Add your phone model when you join the list so we can include it.</p></details>
+        <details><summary>When can I play?</summary><p>We're building and testing now. The official announcement and test dates will come first on our Facebook page. <a href="#signup">Join the test</a> and we'll email you when testing opens.</p></details>
+        <details><summary>How will I get the test?</summary><p><b>Android:</b> join our Google group with the Google account on your Play Store. When testing opens, we'll email the group a Google Play link: tap <b>Become a tester</b>, then install the game from the Play Store like any other app.</p><p><b>iPhone and iPad:</b> we'll send an invite to your Apple ID email. Install Apple's free TestFlight app, then open the invite to install the game.</p></details>
+        <details><summary>Which phones will be supported?</summary><p>We're testing on a wide range of Android phones and iPhones, including older models. If the game doesn't run well on yours during the test, tell us on our Facebook page.</p></details>
         <details><summary>Is it free?</summary><p>Yes. RAN EP7 Mobile is free to play.</p></details>
         <details><summary>Will there be paid guilds or bots?</summary><p>No paid guilds. Anti-bot and anti-cheat run from day one.</p></details>
         <details><summary>Is this the official RAN Online?</summary><p>No. RAN EP7 Mobile is made by Prime Developments, an independent team.</p></details>
@@ -244,7 +236,7 @@
       <h2 id="final-title">Play. Compete. Stay.</h2>
       <p class="lead">Be among the first to play when testing opens.</p>
       <div class="final-ctas">
-        <a class="btn btn-primary" href="#signup">Join the test list</a>
+        <a class="btn btn-primary" href="#signup">Join the test</a>
         <a class="btn btn-ghost" href="https://www.facebook.com/ranonline.developments" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-fb"/></svg>Follow for news</a>
       </div>
     </div>
@@ -252,7 +244,7 @@
 </main>
 
 <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
-  <a class="btn btn-primary btn-block" href="#signup" tabindex="-1">Join the test list</a>
+  <a class="btn btn-primary btn-block" href="#signup" tabindex="-1">Join the test</a>
 </div>
 
 <dialog class="viewer" id="viewer" aria-labelledby="v-name">

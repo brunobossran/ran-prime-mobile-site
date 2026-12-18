@@ -211,6 +211,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .model-list .model-brand { font-weight: 600; }
 .model-list .model-note { font-size: 13px; color: var(--ash); cursor: default; }
 .signup .group[hidden] { display: none; }
+.join-steps { list-style: none; counter-reset: join; margin: 0; padding: 0; display: grid; gap: 22px; }
+.join-steps li { counter-increment: join; position: relative; padding-left: 46px; display: grid; gap: 8px; }
+.join-steps li::before { content: counter(join); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); font: 600 14px/1 var(--font); color: var(--ash); background: var(--char); }
+.join-steps li:first-child::before { background: var(--gold); border-color: var(--gold); color: var(--gold-ink); }
+.join-steps b { font-weight: 600; color: #fff; }
+.join-steps span { font-size: 14px; line-height: 1.5; color: var(--ash); }
+.join-steps strong { color: var(--bone); font-weight: 600; }
+.join-steps .btn { margin-top: 6px; }
 .platform { border: 0; margin: 0; padding: 0; min-width: 0; }
 .platform legend { padding: 0; margin-bottom: 6px; font-size: 14px; color: var(--ash); }
 .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }

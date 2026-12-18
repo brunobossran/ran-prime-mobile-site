@@ -255,7 +255,8 @@ if ('IntersectionObserver' in window) {
   io.observe(form);
 }
 
-// Sign-up form: Android and iPhone collect different emails (Google Play tests invite by Google account, TestFlight by Apple ID)
+// Sign-up: Android players join the Google group themselves (the group is the Play Console tester list, so nothing is sent from here);
+// iPhone players fill in the form, because TestFlight invites go to their Apple ID until a public TestFlight link exists.
 const msg = document.getElementById('form-msg');
 function say(text, kind) { msg.textContent = text; msg.className = `form-msg ${kind || ''}`; msg.hidden = false; }
 
@@ -270,15 +271,14 @@ function showPlatform() {
   msg.hidden = true;
 }
 form.querySelectorAll('input[name="platform"]').forEach((r) => r.addEventListener('change', showPlatform));
+// Open on the iPhone tab for iPhones and iPads (iPadOS reports itself as a Mac with touch)
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) form.querySelector('#p-ios').checked = true;
 showPlatform();
 
 const PROBLEMS = {
   'f-name': 'Enter your Facebook name.',
-  'f-a-email': 'Enter the Google account email from your Play Store.',
   'f-i-email': 'Enter your Apple ID email.',
-  'f-a-model': 'Enter your phone model.',
   'f-i-model': 'Enter your iPhone or iPad model.',
-  'f-a-ver': 'Choose your Android version.',
   'f-i-ver': 'Choose your iOS version.',
   'f-consent': 'Tick the box so we can email you about the test.',
 };
@@ -321,6 +321,7 @@ async function domainMissing(domain) {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  if (platform() !== 'ios') return;
   if (!form.checkValidity()) {
     const bad = form.querySelector(':invalid:not(fieldset)');
     const emailTypo = bad.type === 'email' && bad.value;
@@ -359,14 +360,11 @@ form.addEventListener('submit', async (e) => {
       return;
     }
     if (!res.ok) throw new Error(res.error || r.status);
-    const ios = data.platform === 'ios';
     form.reset();
     showPlatform();
     say(res.duplicate
       ? "You're already on the list. We'll be in touch when testing opens."
-      : ios
-        ? "You're on the list. When testing opens, your TestFlight invite goes to your Apple ID email."
-        : "You're on the list. When testing opens, we'll email your Google account a link to the Play Store test.", 'ok');
+      : "You're on the list. When testing opens, your TestFlight invite goes to your Apple ID email.", 'ok');
   } catch (err) {
     say("That didn't go through. Check your connection and try again, or message our Facebook page.", 'err');
   } finally {
